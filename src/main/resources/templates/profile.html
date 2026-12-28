@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>My profile | Grace &amp; Kin</title><link rel="stylesheet" th:href="@{/css/main.css}"></head>
+<body>
+<header class="member-header"><a class="brand" th:href="@{/dashboard}"><span class="mark" aria-hidden="true">†</span> Grace &amp; Kin</a><a class="inline-link" th:href="@{/discover}">Discover</a></header>
+<main class="member-main registration-main"><section class="member-card"><p class="eyebrow">YOUR FAITH STORY</p><h1>My profile.</h1><p class="intro">Share what matters to you, and control whether your profile is discoverable.</p>
+<div class="notice notice-success" role="status" th:if="${saved}">Profile saved.</div>
+<form th:action="@{/profile}" th:object="${form}" method="post"><div th:replace="~{profile-fields :: fields}"></div><button class="button submit-profile" type="submit">Save profile</button></form>
+<a class="button button-outline discover-link" th:href="@{/discover}">Discover singles</a></section></main></body></html>

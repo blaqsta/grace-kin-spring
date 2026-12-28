@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sign in to Grace & Kin, a Christian dating community.">
+    <meta name="theme-color" content="#254737">
+    <title>Sign in | Grace &amp; Kin</title>
+    <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+</head>
+<body>
+<main class="auth-layout">
+    <section class="story" aria-label="About Grace and Kin">
+        <a class="brand brand-light" href="/" th:href="@{/}" aria-label="Grace and Kin home">
+            <span class="mark" aria-hidden="true">†</span>
+            <span>Grace &amp; Kin</span>
+        </a>
+        <div class="story-copy">
+            <p class="eyebrow">FAITH · LOVE · PURPOSE</p>
+            <h1>Love rooted<br>in faith.</h1>
+            <p>Find a meaningful connection with someone who shares your walk with God.</p>
+        </div>
+        <div class="portraits" aria-label="Illustrative portraits of two fictional members" role="img">
+            <div class="portrait portrait-one"></div>
+            <div class="portrait portrait-two"></div>
+        </div>
+        <blockquote>
+            <p>“Let all your things be done with charity.”</p>
+            <cite>1 Corinthians 16:14 · KJV</cite>
+        </blockquote>
+    </section>
+
+    <section class="auth-pane" aria-labelledby="form-title">
+        <a class="brand mobile-brand" href="/" th:href="@{/}"><span class="mark" aria-hidden="true">†</span> Grace &amp; Kin</a>
+        <div class="auth-content">
+            <p class="eyebrow">MEMBER ACCESS</p>
+            <h2 id="form-title">Welcome back.</h2>
+            <p class="intro">Sign in to continue your journey toward a faith-centred relationship.</p>
+
+            <div class="notice notice-error" role="alert" th:if="${param.error != null}">
+                The email or password you entered is incorrect. Please try again.
+            </div>
+            <div class="notice notice-success" role="status" th:if="${param.logout != null}">
+                You have been signed out safely.
+            </div>
+
+            <div class="notice notice-success" role="status" th:if="${registered}">Your account has been created. Sign in to continue.</div>
+            <form th:action="@{/login}" action="/login" method="post">
+                <div class="form-field">
+                    <label for="email">Email address</label>
+                    <input id="email" name="email" type="email" autocomplete="username"
+                           placeholder="you@example.com" maxlength="254" required>
+                </div>
+                <div class="form-field">
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password"
+                           placeholder="Enter your password" maxlength="128" required>
+                </div>
+                <button class="button" type="submit">Sign in</button>
+            </form>
+
+            <div class="divider"></div>
+            <p class="starter-note">New to Grace &amp; Kin? <a class="inline-link" th:href="@{/register}">Create your account</a>.</p>
+        </div>
+        <footer>Grace &amp; Kin · Built for intentional connections · 18+</footer>
+    </section>
+</main>
+</body>
+</html>

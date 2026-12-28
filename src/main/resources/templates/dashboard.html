@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome | Grace &amp; Kin</title>
+    <link rel="stylesheet" href="/css/main.css" th:href="@{/css/main.css}">
+</head>
+<body class="member-page">
+<header class="member-header">
+    <a class="brand" href="/" th:href="@{/}"><span class="mark" aria-hidden="true">†</span> Grace &amp; Kin</a>
+    <form th:action="@{/logout}" action="/logout" method="post">
+        <button class="button button-outline" type="submit">Sign out</button>
+    </form>
+</header>
+<main class="member-main">
+    <section class="member-card">
+        <p class="eyebrow">YOUR MEMBER AREA</p>
+        <h1>You're signed in.</h1>
+        <p class="intro">Welcome to Grace &amp; Kin. Your authentication journey is complete.</p>
+        <dl class="account-details">
+            <dt>Signed in as</dt><dd th:text="${email}">demo@gracekin.example</dd>
+            <dt>Member area</dt><dd>Authenticated access</dd>
+        </dl>
+        <p class="starter-note">Discover Christian singles, swipe to like or pass, and connect when interest is mutual.</p>
+    <a class="button discover-link" th:href="@{/discover}" href="/discover">Discover singles</a>
+<a class="button button-outline discover-link" th:href="@{/profile}">Edit my profile</a>
+    </section>
+</main>
+</body>
+</html>

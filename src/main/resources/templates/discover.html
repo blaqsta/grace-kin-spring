@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Discover | Grace &amp; Kin</title>
+    <link rel="stylesheet" th:href="@{/css/main.css}" href="/css/main.css">
+    <link rel="stylesheet" th:href="@{/css/discovery.css}" href="/css/discovery.css">
+    <script th:src="@{/js/swipe.js}" src="/js/swipe.js" defer></script>
+</head>
+<body class="discovery-page">
+<header class="member-header">
+    <a class="brand" th:href="@{/dashboard}"><span class="mark" aria-hidden="true">†</span> Grace &amp; Kin</a>
+    <nav class="member-nav" aria-label="Member navigation"><a th:href="@{/dashboard}">Home</a><a th:href="@{/discover}" aria-current="page">Discover</a><a href="#connections">Connections</a><a th:href="@{/profile}">My profile</a></nav>
+    <form th:action="@{/logout}" method="post"><button class="button button-outline" type="submit">Sign out</button></form>
+</header>
+<main class="discovery-main">
+    <div class="discovery-heading"><p class="eyebrow">ROOTED IN FAITH</p><h1>Find your person.</h1><p class="intro">Connect with Christian singles who share your faith and values.</p></div>
+    <div class="discovery-layout">
+        <section class="deck-section" aria-labelledby="discovery-title">
+            <div class="deck-heading"><h2 id="discovery-title">Discover singles</h2><span class="remaining" th:text="|${remaining} left to discover|">6 left to discover</span></div>
+            <div class="notice notice-success" th:if="${notice != null}" th:text="${notice}" role="status"></div>
+            <section class="match-notice" th:if="${matchedProfile != null}" role="status">
+                <div class="match-icon" aria-hidden="true">♥</div><div><h2>It's a match!</h2><p th:text="|You and ${matchedProfile.name()} liked each other.|">You liked each other.</p><small>You have both liked each other.</small></div>
+            </section>
+            <div th:if="${profile != null}">
+                <div class="swipe-instructions"><span><b aria-hidden="true">×</b> Swipe left to pass</span><span><b aria-hidden="true">♥</b> Swipe right to like</span></div>
+                <div class="deck">
+                    <article class="swipe-card" id="swipe-card">
+                        <div class="swipe-photo real-profile" id="swipe-surface">
+                            <span class="member-initial" aria-hidden="true" th:text="${profile.initial()}">T</span><span class="intention" th:text="${profile.intention()}">Marriage minded</span>
+                            <span class="stamp like-stamp" aria-hidden="true">♥ LIKE</span><span class="stamp pass-stamp" aria-hidden="true">× PASS</span>
+                            <div class="photo-info"><h3 th:text="|${profile.name()}, ${profile.age()}|">Thandi, 29</h3><span th:text="${profile.city()}">Johannesburg</span></div>
+                        </div>
+                        <div class="card-info"><strong class="denomination" th:text="|† ${profile.denomination()}|">† Pentecostal</strong><p th:text="${profile.bio()}">Faith, family and finding joy in the little things.</p><div class="tags"><span th:each="interest : ${profile.interests()}" th:text="${interest}">Bible study</span></div></div>
+                    </article>
+                </div>
+                <form id="swipe-form" th:action="@{/discover/swipe}" method="post" class="swipe-actions">
+                    <input type="hidden" name="profileId" th:value="${profile.id()}">
+                    <button class="swipe-choice pass-choice" id="pass-button" name="direction" value="PASS" type="submit"><span aria-hidden="true">×</span> Pass</button>
+                    <button class="swipe-choice like-choice" id="like-button" name="direction" value="LIKE" type="submit"><span aria-hidden="true">♥</span> Like</button>
+                </form>
+                <p class="keyboard-help">Drag the photo or use your left and right arrow keys.</p>
+            </div>
+            <div class="empty-deck" th:if="${profile == null and discoverable}"><div class="empty-icon" aria-hidden="true">♥</div><h2>You're all caught up.</h2><p>New profiles will appear as members join and enable discovery. You can also restore passed profiles.</p><form th:if="${passedCount > 0}" th:action="@{/discover/reset-passes}" method="post"><button type="submit" class="button">Restore passed profiles</button></form><a href="#connections" class="button button-outline discover-link">View connections</a></div>
+        <div class="empty-deck" th:if="${!discoverable}"><h2>Discovery is paused.</h2><p>Enable your profile visibility to discover other singles.</p><a class="button discover-link" th:href="@{/profile}">Edit profile</a></div></section>
+        <aside class="discovery-aside" id="connections">
+            <section class="verse-panel"><p class="eyebrow">TODAY'S ENCOURAGEMENT</p><blockquote>“Let all your things be done with charity.”</blockquote><p>1 Corinthians 16:14 · KJV</p></section>
+            <section class="connections-panel">
+                <h2>Your connections</h2>
+                <div class="connection-counts"><a href="#likes-list"><strong th:text="${likes.size()}">0</strong><span>Likes</span></a><a href="#matches-list"><strong th:text="${matches.size()}">0</strong><span>Matches</span></a></div>
+                <h3 id="matches-list">Mutual matches</h3><p class="quiet" th:if="${matches.isEmpty()}">Your mutual matches will appear here.</p>
+                <div class="connection" th:each="match : ${matches}"><div class="connection-avatar real-avatar" aria-hidden="true" th:text="${match.initial()}">T</div><div><strong th:text="|${match.name()}, ${match.age()}|">Thandi, 29</strong><small th:text="${match.city()}">Johannesburg</small></div><span class="matched-label">Match</span></div>
+                <h3 id="likes-list">Liked profiles</h3><p class="quiet" th:if="${likes.isEmpty()}">Swipe right to save a like.</p>
+                <div class="connection" th:each="liked : ${likes}"><div class="connection-avatar real-avatar" aria-hidden="true" th:text="${liked.initial()}">T</div><div><strong th:text="|${liked.name()}, ${liked.age()}|">Thandi, 29</strong><small th:text="${liked.city()}">Johannesburg</small></div></div>
+                <form class="reset-form" th:if="${passedCount > 0 and profile != null}" th:action="@{/discover/reset-passes}" method="post"><button class="button button-outline" type="submit">Restore passed profiles</button></form>
+            </section>
+            <section class="safety-panel"><h3>Date with care</h3><p>Take your time, respect boundaries, and meet in safe public places.</p></section>
+        </aside>
+    </div>
+    <p class="demo-disclaimer">Only members who choose to appear in discovery are shown. Your likes and matches are saved in your account.</p>
+</main>
+</body>
+</html>

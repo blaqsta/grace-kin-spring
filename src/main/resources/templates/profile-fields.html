@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body><div th:fragment="fields">
+    <div class="form-field"><label for="displayName">First name or display name</label><input id="displayName" th:field="*{displayName}" maxlength="60" required><small class="field-error" th:errors="*{displayName}"></small></div>
+    <div class="form-field"><label for="city">City</label><input id="city" th:field="*{city}" maxlength="80" required><small class="field-error" th:errors="*{city}"></small></div>
+    <div class="form-field"><label for="denomination">Denomination (optional)</label><input id="denomination" th:field="*{denomination}" maxlength="80" placeholder="e.g. Pentecostal"><small class="field-error" th:errors="*{denomination}"></small></div>
+    <div class="form-field"><label for="intention">Relationship intention</label><select id="intention" th:field="*{intention}"><option>Marriage minded</option><option>Long-term relationship</option><option>Getting to know people</option></select><small class="field-error" th:errors="*{intention}"></small></div>
+    <div class="form-field"><label for="bio">About me (optional)</label><textarea id="bio" th:field="*{bio}" maxlength="1000" rows="4" placeholder="Share what matters to you"></textarea><small class="field-error" th:errors="*{bio}"></small></div>
+    <div class="form-field"><label for="interests">Interests (optional, comma separated)</label><input id="interests" th:field="*{interests}" maxlength="250" placeholder="Worship, hiking, reading"><small class="field-error" th:errors="*{interests}"></small></div>
+    <label class="check-row"><input type="checkbox" th:field="*{discoverable}"><span>Show my profile to other members and allow swiping. I can turn this off later; existing connections remain visible to their participants.</span></label>
+</div></body></html>
